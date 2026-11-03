@@ -57,8 +57,8 @@ ON CONFLICT (attendee_id, conference_id) DO NOTHING;
 INSERT INTO reviews (session_id, attendee_id, rating, comment, created_at)
 SELECT 
     (i % 40) + 1,
-    i, -- attendee_id от 1 до 30, уникален в рамках этой вставки
-    (i % 5) + 1, -- пограничные значения рейтинга (1 и 5)
+    i,
+    (i % 5) + 1,
     CASE WHEN i % 4 = 0 THEN NULL ELSE 'Отличный доклад, оценка ' || ((i % 5) + 1) END,
     NOW() - (i || ' days')::INTERVAL
 FROM generate_series(1, 30) AS i
